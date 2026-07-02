@@ -1,39 +1,16 @@
 ---
 layout: default
 ---
-
-<section class="hero hero--single">
-
-	<div class="hero__image" style="background-image: url({{ page.featured_image | relative_url }})">
-		<div class="hero__overlay"></div>
-	</div>
-
-	<div class="wrap">
-
-		<h1>{{ page.title }}</h1>
-		<p>{{ page.date | date_to_long_string }}</p>
-
-	</div>
-
-</section>
-
-<section class="single">
-
-	<div class="wrap">
-
-		<article class="single-post">
-			<p class="oldpost-warning">
-				WARNING: This post was written a long time ago. It exists here as a record
-				and may not reflect my current views or opinions. Also, any code,
-				technologies or examples may be out of date.
-			</p>
-
-			{{ page.content }}
-
-		</article>
-
-		{% include disqus.html %}
-
-	</div>
-
-</section>
+<main>
+  <article class="post">
+    <header class="post-header">
+      <p class="post-back"><a href="/">← Articles</a></p>
+      <h1>{{ page.title }}</h1>
+      <time datetime="{{ page.date | date_to_xmlschema }}">{{ page.date | date: "%-d %B %Y" }}</time>
+    </header>
+    <div class="post-body">
+      <p class="oldpost-warning">This post was written a long time ago. It exists here as a record and may not reflect my current views or opinions. Code, technologies, and examples may be out of date.</p>
+      {{ content }}
+    </div>
+  </article>
+</main>
